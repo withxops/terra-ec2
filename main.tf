@@ -1,5 +1,6 @@
-module "dev_infra_app" {
-  source = "git::https://github.com/withxops/terra-ec2.git//modules"
+module "repo_srv_setup" {
+  source = "./module"
   env = "prd"
   instance_type = "t3.micro"
-}
+  identity = "repo"
+  }

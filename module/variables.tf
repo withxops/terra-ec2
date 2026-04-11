@@ -18,7 +18,3 @@ variable "instance_type" {
   type = string
 }
 
-variable "ec2_ami_id" {
-  description = "This is the ami id for ec2 instance"
-  type = string
-}

@@ -7,3 +7,16 @@ data "terraform_remote_state" "vpc" {
         region = "ap-south-1"
     }
 }
+
+data "aws_ami" "rhel9" {
+  most_recent = true
+  owners      = ["309956199498"]  # Red Hat
+  filter {
+    name   = "name"
+    values = ["RHEL-10.*_HVM-*"]
+  }
+  filter {
+    name   = "architecture"
+    values = ["x86_64"]
+  }
+}

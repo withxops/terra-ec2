@@ -1,5 +1,5 @@
 resource "aws_key_pair" "connect_key" {
-  key_name = "${var.env}-${var.key_name}1"
+  key_name = "${var.env}-${var.key_name}-key"
   public_key = file("terrakey.pub")
 }
 
@@ -49,10 +49,10 @@ resource "aws_security_group" "infra_sg" {
 resource "aws_instance" "ec2_instance" {
     key_name = aws_key_pair.connect_key.key_name
     instance_type = var.instance_type
-    ami = var.ec2_ami_id
+    ami = data.aws_ami.rhel9.id
     vpc_security_group_ids = [aws_security_group.infra_sg.id]
     subnet_id = data.terraform_remote_state.vpc.outputs.public_subnets[0]
-    user_data = file("setup.sh")
+    user_data = file("${path.root}/setup.sh")
   root_block_device {
     volume_size = var.env == "prd" ? 12 : 10
     volume_type = "gp3"

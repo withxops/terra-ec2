@@ -53,6 +53,7 @@ resource "aws_instance" "instance" {
     vpc_security_group_ids = [aws_security_group.instance_sg.id]
     subnet_id = data.terraform_remote_state.vpc.outputs.public_subnets[0]
     user_data = file("${path.root}/${var.identity}.sh")
+    depends_on = [ aws_security_group.instance_sg ]
   root_block_device {
     volume_size = var.env == "dev" ? 12 : 10
     volume_type = "gp3"

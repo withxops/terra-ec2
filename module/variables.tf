@@ -3,15 +3,7 @@ variable "env" {
   type = string
 }
 
-variable "key_name" {
-  description = "This is the key name for keypair in EC2"
-  type = string  
-}
-
-variable "instance_count" {
-  description = "This is the instance count for EC2 instance"
-  type = number
-}
+variable "identity" {}
 
 variable "instance_type" {
   description = "This is the instance type required for ec2  instance"

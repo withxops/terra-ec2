@@ -1,6 +1,5 @@
 data "terraform_remote_state" "vpc" {
     backend = "s3"
-
     config = {
         bucket = "prd-withxops-demo-bucket"
         key = "vpc/terraform.tfstate"
@@ -8,7 +7,7 @@ data "terraform_remote_state" "vpc" {
     }
 }
 
-data "aws_ami" "rhel9" {
+data "aws_ami" "rhel10" {
   most_recent = true
   owners      = ["309956199498"]  # Red Hat
   filter {
